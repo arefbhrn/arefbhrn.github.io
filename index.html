@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aref Bahreini · Senior Software Engineer</title>
+<meta name="description" content="Senior software engineer building mobile apps (Android, React Native) and the backends behind them (Django, Next.js, Kubernetes). Building since 2017.">
+<meta property="og:title" content="Aref Bahreini · Senior Software Engineer">
+<meta property="og:description" content="Mobile (Android, React Native) and full-stack (Django, Next.js, Kubernetes). Building since 2017.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arefbhrn.github.io/">
+<meta property="og:image" content="https://arefdev.com/static/images/aref-avatar-bw.png">
+<meta name="theme-color" content="#fafaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23fff'%3EAB%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fafaf7; --surface: #ffffff; --text: #16181d; --muted: #5d6470;
+    --line: #e5e4de; --accent: #1f5eff; --accent-soft: #e8efff; --chip: #f0efe9;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --surface: #171a20; --text: #e9eaee; --muted: #9aa1ad;
+      --line: #262a33; --accent: #7aa2ff; --accent-soft: #1b2438; --chip: #1f232b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --surface: #171a20; --text: #e9eaee; --muted: #9aa1ad;
+    --line: #262a33; --accent: #7aa2ff; --accent-soft: #1b2438; --chip: #1f232b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header.nav {
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: 18px; height: 56px; }
+  .nav .brand { font-weight: 700; color: var(--text); margin-right: auto; }
+  .nav a.l { color: var(--muted); font-size: 14px; }
+  .nav a.l:hover { color: var(--text); text-decoration: none; }
+  .nav button {
+    background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px;
+    width: 34px; height: 34px; cursor: pointer; font-size: 15px;
+  }
+  @media (max-width: 640px) { .nav a.l { display: none; } }
+
+  .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1fr 150px; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .hero .role { font-size: 19px; color: var(--muted); margin: 0 0 20px; }
+  .hero p.lead { font-size: 18px; max-width: 56ch; margin: 0 0 24px; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--chip); }
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; padding-top: 44px; }
+    .avatar { order: -1; width: 104px; height: 104px; }
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 500; font-size: 15px;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .btn.primary { color: #0f1115; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0f1115; } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 8px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 13px; line-height: 1.4; display: block; }
+  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; font-weight: 600; }
+  .prose p { margin: 0 0 14px; max-width: 68ch; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 17px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .card p { margin: 0; font-size: 15px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 15px; }
+  .card li { margin-bottom: 6px; }
+
+  .tl { border-left: 2px solid var(--line); margin-left: 6px; padding-left: 22px; }
+  .job { position: relative; padding-bottom: 26px; }
+  .job::before {
+    content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+  }
+  .job .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+  .job h3 { margin: 0; font-size: 17px; }
+  .job .when { color: var(--muted); font-size: 14px; }
+  .job .where { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .job ul { margin: 0; padding-left: 18px; font-size: 15px; max-width: 72ch; }
+  .job li { margin-bottom: 5px; }
+  .job .prod { margin: 12px 0 4px; font-weight: 600; font-size: 15px; }
+  .job .prod small { font-weight: 400; color: var(--muted); }
+
+  .skills { display: grid; gap: 12px; }
+  .skill { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: baseline; }
+  .skill dt { font-weight: 600; font-size: 14px; }
+  .skill dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 3px 11px; font-size: 13px; }
+  @media (max-width: 640px) { .skill { grid-template-columns: 1fr; gap: 6px; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+  .mini { font-size: 15px; margin: 0 0 12px; }
+  .mini small { color: var(--muted); display: block; }
+
+  footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  .stars { color: var(--muted); font-size: 13px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+</style>
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Aref Bahreini</a>
+    <a class="l" href="#about">About</a>
+    <a class="l" href="#experience">Experience</a>
+    <a class="l" href="#projects">Projects</a>
+    <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#contact">Contact</a>
+    <button id="theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <h1>Aref Bahreini</h1>
+      <p class="role">Senior Software Engineer · Mobile &amp; Full-Stack</p>
+      <p class="lead">I build mobile apps and the backends behind them. Android and React Native on the front, Django, Next.js and Kubernetes underneath. Building production software since 2017.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:arefbhrn@gmail.com">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/arefbhrn" rel="me">LinkedIn</a>
+        <a class="btn" href="https://github.com/arefbhrn" rel="me">GitHub</a>
+        <a class="btn" href="https://arefdev.com/">Portfolio chat</a>
+      </div>
+    </div>
+    <img class="avatar" src="https://arefdev.com/static/images/aref-avatar-bw.png" alt="Portrait of Aref Bahreini" width="150" height="150" loading="eager" onerror="this.style.display='none'">
+  </div>
+
+  <div class="stats" aria-label="Highlights">
+    <div class="stat"><b>9+ yrs</b><span>shipping production software</span></div>
+    <div class="stat"><b>1M+</b><span>users on the Winzy rewards app I co-built</span></div>
+    <div class="stat"><b>~1,200</b><span>commits across iRasane's five Android repos</span></div>
+    <div class="stat"><b>8</b><span>open-source Android libraries</span></div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>At Yektanet I'm the technical owner of <strong>YektaCrowd</strong>, a regulated equity-crowdfunding platform. I took it over in early 2026 and now run its roadmap and architecture, work with our outsourced designers, and mentor an intern.</p>
+      <p>I've also spent four years as the only app engineer on <strong>iRasane</strong>, a DOOH advertising platform that became part of Yektanet in 2024. Before YektaCrowd, I co-built the mobile app for <strong>Winzy</strong>, a rewards app that now has over a million users.</p>
+      <p>I started in native Android (Kotlin, Jetpack Compose, Coroutines) and moved into React Native, Django and the infrastructure underneath. The problems I like are the unglamorous ones. Screens that keep playing when the network drops. Payments that stay correct when a request fails halfway. API contracts that break the build instead of production.</p>
+      <p>Open to relocation across the EU.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="tl">
+
+      <div class="job">
+        <div class="top"><h3>Yektanet · Software Engineer</h3><span class="when">Oct 2024 – Present</span></div>
+        <p class="where">Tehran, Iran</p>
+
+        <p class="prod">YektaCrowd <small>· technical owner, Feb 2026 – Present</small></p>
+        <ul>
+          <li>Took over a regulated equity-crowdfunding platform. Own the roadmap and architecture, and work with outsourced designers.</li>
+          <li>Reworked payment handling with idempotent callbacks, verification retries and automatic recovery of stuck investments, cutting payment-path server errors from 1.8% to 0.1% of requests.</li>
+          <li>Built the marketing automation engine on Celery and RabbitMQ, with a visual journey builder. It sent 250K+ SMS and push messages in its first four months, with a 99.97% success rate.</li>
+          <li>Created a staged-rollout and A/B testing framework with salted per-experiment bucketing and fail-closed gates.</li>
+          <li>One React Native codebase for Android, iOS and web, with OTA updates. TypeScript clients generated from the OpenAPI spec, so CI catches breaking API changes.</li>
+          <li>Run production on Kubernetes with ArgoCD.</li>
+        </ul>
+
+        <p class="prod">iRasane <small>· DOOH advertising platform, built from 2022</small></p>
+        <ul>
+          <li>Android media player, client app and shared Core module, through two product generations.</li>
+          <li>Offline-first playback for unattended screens: local caching, an offline mode that starts when the API times out, and low-memory recovery.</li>
+          <li>Co-built the new Django management panel, including interactive ad content and a map of screen locations with district heatmaps.</li>
+        </ul>
+
+        <p class="prod">Winzy <small>· consumer rewards app, launched May 2025</small></p>
+        <ul>
+          <li>Co-built the React Native (Expo) app and helped design the system and API from scratch up to the stable v1.</li>
+          <li>Wrote native Android checks that stop fake mission completions.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>Myket · Android Engineer</h3><span class="when">Jul 2024 – Sep 2024</span></div>
+        <p class="where">Tehran, Iran</p>
+        <ul>
+          <li>Developed MyketTV features in Jetpack Compose.</li>
+          <li>Wrote KSP annotation processors that generate architecture boilerplate, so new features need less setup.</li>
+          <li>Shipped storage management in the Myket app: per-app storage use and last-opened time.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>Torna · Senior Android Developer</h3><span class="when">Apr 2023 – Oct 2024</span></div>
+        <p class="where">Hybrid</p>
+        <ul>
+          <li>Delivered memory-efficient Android apps for DOOH media and payment tools.</li>
+          <li>Kept apps responsive under heavy media and network load with Kotlin Coroutines.</li>
+          <li>Replaced manual releases with automated tests and a Jenkins CI/CD pipeline.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>BerNet · Senior Software Developer</h3><span class="when">Nov 2020 – Oct 2024</span></div>
+        <p class="where">Remote</p>
+        <ul>
+          <li>Developed Android apps for logistics clients: a cargo driver app, and Nobaar, a freight-booking app with 49K+ installs.</li>
+          <li>Synced data between health watches, network storage and phones in React Native apps for a Chinese IoT platform.</li>
+          <li>Created a device-management app that locks Meta Quest 2 headsets into kiosk mode for a medical XR app.</li>
+          <li>Reviewed code and mentored junior developers.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>Hamyan · Senior Android Developer</h3><span class="when">Jan 2019 – Feb 2021</span></div>
+        <p class="where">Tehran, Iran</p>
+        <ul>
+          <li>Built a real-time credit card scanner running on-device TensorFlow, so users didn't have to type card numbers.</li>
+          <li>Redesigned the app with the design team; engagement rose 25% over several rounds of changes and A/B tests.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>Freelance · Android Developer</h3><span class="when">2012 – 2023</span></div>
+        <p class="where">Remote, alongside full-time roles</p>
+        <ul>
+          <li>Led a three-person team to deliver a massage-booking platform for a Canadian client: Android apps, a Node.js backend, a React admin panel and Stripe payments.</li>
+          <li>Other work: a music streaming app, a photo and message editor, a location-based social network.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><h3>Earlier</h3><span class="when">2017 – 2019</span></div>
+        <p class="where">Android Developer at A'raf (2018 – 2019) and Abaan (2017)</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="https://github.com/arefbhrn/IRDebitCardScanner">IRDebitCardScanner</a></h3>
+        <p class="sub">Kotlin · TensorFlow Lite · <span class="stars">20★</span></p>
+        <p>Reads Iranian debit cards in real time on Android with an on-device model. No network, no typing.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/arefbhrn?tab=repositories">Android libraries for RTL apps</a></h3>
+        <p class="sub">Java · Kotlin · 8 published</p>
+        <p><a href="https://github.com/arefbhrn/JustifiedTextView">JustifiedTextView</a>, <a href="https://github.com/arefbhrn/MaskedEditText">MaskedEditText</a>, <a href="https://github.com/arefbhrn/EPRDownloader">EPRDownloader</a>, <a href="https://github.com/arefbhrn/MarketPay">MarketPay</a> and more. Mostly for RTL and Persian-market apps.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/arefbhrn/FocusFollow">FocusFollow</a></h3>
+        <p class="sub">Swift · macOS</p>
+        <p>Menu bar app that moves focus and cursor to the display you're facing, using head-pose detection. 100% on-device, nothing recorded or sent.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/arefbhrn/ProxyChainGen">ProxyChainGen</a></h3>
+        <p class="sub">Python</p>
+        <p>GUI that chains multiple V2Ray/Xray proxies into a single JSON config.</p>
+      </div>
+      <div class="card">
+        <h3>Az Har Dari Sokhani</h3>
+        <p class="sub">Android · Cafe Bazaar</p>
+        <p>Built and published solo. 12,000 installs, rated 4.4/5 by 2,546 users.</p>
+      </div>
+      <div class="card">
+        <h3>In development</h3>
+        <p class="sub">Private</p>
+        <ul>
+          <li>AI model orchestrator and content summarizer that scores models per task and falls back when one is down.</li>
+          <li>Market signal engine: multi-exchange candle data, indicators and strategy alerts, with an LLM for analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills" style="margin:0">
+      <div class="skill"><dt>Languages</dt><dd><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">Python</span></dd></div>
+      <div class="skill"><dt>Mobile</dt><dd><span class="chip">Android</span><span class="chip">Jetpack Compose</span><span class="chip">React Native</span><span class="chip">Coroutines &amp; Flow</span><span class="chip">Koin</span><span class="chip">Room</span><span class="chip">KSP</span><span class="chip">Firebase</span></dd></div>
+      <div class="skill"><dt>Web &amp; Backend</dt><dd><span class="chip">Django</span><span class="chip">Django Ninja</span><span class="chip">Celery</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span><span class="chip">Next.js</span><span class="chip">React</span></dd></div>
+      <div class="skill"><dt>Infrastructure &amp; Testing</dt><dd><span class="chip">Kubernetes</span><span class="chip">ArgoCD</span><span class="chip">Docker</span><span class="chip">GitLab CI</span><span class="chip">Sentry</span><span class="chip">JUnit</span><span class="chip">MockK</span><span class="chip">Jest</span></dd></div>
+      <div class="skill"><dt>Architecture</dt><dd><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">Modularization</span><span class="chip">Event-driven</span><span class="chip">Type-safe API contracts</span><span class="chip">A/B testing &amp; rollouts</span></dd></div>
+      <div class="skill"><dt>AI / ML</dt><dd><span class="chip">On-device inference (TFLite)</span><span class="chip">LLM applications</span><span class="chip">Multi-model routing</span><span class="chip">Fine-tuning</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; recognition</h2>
+    <div class="two">
+      <div class="card">
+        <p class="mini"><strong>M.Sc. Computer Systems Architecture</strong><small>Shahid Bahonar University of Kerman · 2017 – 2021</small></p>
+        <p class="mini" style="margin:0"><strong>B.Sc. Computer Engineering (Hardware)</strong><small>Shahid Bahonar University of Kerman · 2012 – 2016</small></p>
+      </div>
+      <div class="card">
+        <p class="mini"><strong>1st Place, 4th Sharif Mobile Programming Marathon</strong><small>Sharif University of Technology · 2017</small></p>
+        <p class="mini" style="margin:0"><strong>3rd Place, 1st National Mobile-Education Hackathon</strong><small>Sharif University of Technology · 2015</small></p>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">Languages: Persian (native), English (C1, TOEFL iBT 99, issued Jul 2024).</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="font-size:17px;margin-bottom:14px">Open to senior mobile and full-stack roles, including relocation across the EU.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:arefbhrn@gmail.com">arefbhrn@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/arefbhrn" rel="me">linkedin.com/in/arefbhrn</a>
+        <a class="btn" href="https://github.com/arefbhrn" rel="me">github.com/arefbhrn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Aref Bahreini</span>
+    <span>Tehran, Iran · Open to EU relocation</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('theme').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
